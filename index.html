@@ -1,0 +1,1971 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kampoeng Kuliner Makassar — Cabang Pettarani | Demo Katalog REZAWEB.ID</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Fraunces', 'Georgia', 'serif']
+          },
+          colors: {
+            terracotta: {
+              50: '#fdf5f2',
+              100: '#fae7e0',
+              200: '#f5cbbd',
+              500: '#c25934',
+              600: '#a84726',
+              700: '#8b391e',
+              800: '#72301b',
+              900: '#4a1e11'
+            },
+            cream: '#fbf8f4',
+            sage: {
+              50: '#f2f7f4',
+              100: '#e1efe7',
+              600: '#2d6a4f',
+              700: '#1f513b'
+            },
+            gold: {
+              100: '#fef6db',
+              600: '#b7791f'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom subtle scrollbar and smooth accordion transition */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f5efe8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d6c3b3;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #b89f8b;
+    }
+
+    .accordion-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease;
+    }
+    .accordion-item[data-open="true"] .accordion-panel {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-chevron {
+      transition: transform 0.25s ease;
+    }
+    .accordion-item[data-open="true"] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="bg-cream text-stone-800 font-sans antialiased selection:bg-terracotta-200 selection:text-terracotta-900">
+
+  <!-- 1. BANNER DEMO PALING ATAS (STICKY) + INDIKATOR JAM BUKA WITA -->
+  <div class="sticky top-0 z-50 bg-terracotta-900 text-amber-50 border-b border-terracotta-700/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-4 text-[11px] sm:text-xs">
+      <p class="font-medium leading-snug">
+        <strong class="font-extrabold tracking-wide text-amber-300">KONSEP DEMO KATALOG</strong>
+        <span class="mx-1.5 text-amber-200/70">—</span>
+        Simulasi portofolio REZAWEB. Harga &amp; ketersediaan asli dapat berubah sewaktu-waktu.
+      </p>
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 text-amber-100 font-semibold">
+          Buka 11.00–22.00 WITA
+        </span>
+        <span id="wita-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-stone-800 text-stone-200 border border-white/15 font-bold">
+          <span id="wita-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span id="wita-status-text">Cek WITA...</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10A. NAVIGASI RINGKAS & RESPONSIF -->
+  <header class="bg-white/95 backdrop-blur border-b border-stone-200/80 sticky top-[54px] sm:top-[37px] z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-3">
+      <a href="#identitas-lokasi" class="flex items-center gap-2.5 min-w-0 group">
+        <span class="w-9 h-9 rounded-xl bg-terracotta-600 text-white font-serif font-bold text-base flex items-center justify-center shrink-0 shadow-sm group-hover:bg-terracotta-700 transition">
+          KK
+        </span>
+        <div class="min-w-0">
+          <span class="block font-bold text-xs sm:text-sm text-stone-900 truncate">Kampoeng Kuliner Makassar</span>
+          <span class="block text-[11px] text-terracotta-700 font-semibold truncate">Cabang Pettarani • Demo REZAWEB.ID</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-5 text-xs font-semibold text-stone-600">
+        <a href="#fasilitas" class="hover:text-terracotta-700 transition py-1">Fasilitas</a>
+        <a href="#katalog-menu" class="hover:text-terracotta-700 transition py-1">Menu &amp; Keranjang</a>
+        <a href="#aturan-pembayaran" class="hover:text-terracotta-700 transition py-1">Pembayaran</a>
+        <a href="#panduan-rombongan" class="hover:text-terracotta-700 transition py-1">Rombongan</a>
+        <a href="#waktu-layanan" class="hover:text-terracotta-700 transition py-1">Waktu &amp; FAQ</a>
+        <a href="#paket-rezaweb" class="hover:text-terracotta-700 transition py-1">Paket REZAWEB</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=Kampoeng+Kuliner+Makassar+Pettarani"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-terracotta-50 hover:bg-terracotta-100 text-terracotta-800 border border-terracotta-200 text-xs font-bold transition min-h-[38px]"
+        >
+          <svg class="w-3.5 h-3.5 text-terracotta-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <span>Google Maps</span>
+        </a>
+        <a
+          href="#katalog-menu"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-terracotta-600 hover:bg-terracotta-700 text-white text-xs font-bold transition shadow-sm min-h-[38px]"
+        >
+          <span>Keranjang</span>
+          <span id="nav-cart-badge" class="px-1.5 py-0.5 rounded-full bg-white text-terracotta-800 text-[11px] font-extrabold">0</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Navigasi cepat HP / tablet kecil -->
+    <div class="flex md:hidden items-center gap-2 overflow-x-auto px-4 py-2 bg-cream/90 border-t border-stone-200/70 text-[11px] font-semibold text-stone-700">
+      <a href="#fasilitas" class="px-2.5 py-1 rounded-lg bg-white border border-stone-200 whitespace-nowrap">Fasilitas</a>
+      <a href="#katalog-menu" class="px-2.5 py-1 rounded-lg bg-white border border-stone-200 whitespace-nowrap">Menu &amp; Keranjang</a>
+      <a href="#aturan-pembayaran" class="px-2.5 py-1 rounded-lg bg-white border border-stone-200 whitespace-nowrap">Pembayaran</a>
+      <a href="#panduan-rombongan" class="px-2.5 py-1 rounded-lg bg-white border border-stone-200 whitespace-nowrap">Rombongan</a>
+      <a href="#waktu-layanan" class="px-2.5 py-1 rounded-lg bg-white border border-stone-200 whitespace-nowrap">Waktu &amp; FAQ</a>
+      <a href="#paket-rezaweb" class="px-2.5 py-1 rounded-lg bg-white border border-stone-200 whitespace-nowrap">Paket REZAWEB</a>
+    </div>
+  </header>
+
+  <!-- 2. IDENTITAS, LOKASI & TAGLINE -->
+  <section id="identitas-lokasi" class="relative overflow-hidden bg-gradient-to-br from-terracotta-50 via-cream to-amber-50/70 border-b border-stone-200/80 py-10 sm:py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Kolom Kiri: Identitas & Tagline -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Badge Halal Indonesia -->
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sage-100 text-sage-700 border border-sage-600/25 text-xs font-extrabold">
+              <svg class="w-4 h-4 text-sage-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+              Halal Indonesia
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-terracotta-800 border border-terracotta-200 text-xs font-bold">
+              Buka 11.00–22.00 WITA
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-100 text-gold-600 border border-amber-300/70 text-xs font-bold">
+              Studi Kasus REZAWEB.ID
+            </span>
+          </div>
+
+          <div class="space-y-2">
+            <h1 class="font-serif text-2xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-stone-900 leading-tight">
+              Kampoeng Kuliner Makassar — Cabang Pettarani
+            </h1>
+            <p class="text-base sm:text-xl font-bold text-terracotta-700">
+              “Ada Cinta di Setiap Kebersamaan”
+            </p>
+            <p class="text-sm sm:text-lg font-semibold text-stone-700">
+              “Pilihan Makanan yang Beragam untuk Semua Selera”
+            </p>
+          </div>
+
+          <!-- Catatan Wajib Menonjol -->
+          <div class="p-4 rounded-2xl bg-white border-l-4 border-terracotta-600 shadow-sm space-y-1">
+            <p class="text-xs sm:text-sm font-extrabold text-terracotta-800 uppercase tracking-wide">
+              Catatan Wajib: Harga belum termasuk tax 10%
+            </p>
+            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+              Seluruh harga menu pada simulasi katalog ini <strong>belum termasuk tax 10%</strong>, dan <strong>sebagian item belum termasuk nasi putih</strong> (cek badge pada tiap kartu menu sebelum menambah ke keranjang).
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a
+              href="#katalog-menu"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-terracotta-600 hover:bg-terracotta-700 text-white font-bold text-sm shadow-sm transition min-h-[44px]"
+            >
+              <span>Jelajahi Menu &amp; Simulasi Order</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Kampoeng+Kuliner+Makassar+Pettarani"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-white hover:bg-stone-50 text-stone-800 border border-stone-300 font-bold text-sm transition min-h-[44px]"
+            >
+              <svg class="w-4 h-4 text-terracotta-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>Buka di Google Maps</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Kartu Lokasi & Kontak Resmi Cabang -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-5 sm:p-6 border border-stone-200/90 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+            <h2 class="font-serif text-lg sm:text-xl font-bold text-stone-900">Lokasi &amp; Kontak Cabang</h2>
+            <span class="px-2.5 py-1 rounded-lg bg-sage-50 text-sage-700 text-[11px] font-bold border border-sage-600/20">
+              Panakkukang
+            </span>
+          </div>
+
+          <div class="space-y-3.5 text-xs sm:text-sm">
+            <div class="flex items-start gap-3">
+              <span class="w-8 h-8 rounded-xl bg-terracotta-50 text-terracotta-700 flex items-center justify-center shrink-0 font-bold">
+                📍
+              </span>
+              <div>
+                <p class="font-bold text-stone-900">Alamat Lengkap</p>
+                <p class="text-stone-600 leading-relaxed">
+                  Jl. Andi Pangeran Pettarani II No.1b, Tamamaung, Kec. Panakkukang, Makassar
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <span class="w-8 h-8 rounded-xl bg-sage-50 text-sage-700 flex items-center justify-center shrink-0 font-bold">
+                🕒
+              </span>
+              <div>
+                <p class="font-bold text-stone-900">Jam Operasional</p>
+                <p class="text-stone-600">Buka 11.00–22.00 WITA (setiap hari)</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <span class="w-8 h-8 rounded-xl bg-gold-100 text-gold-600 flex items-center justify-center shrink-0 font-bold">
+                ☎️
+              </span>
+              <div class="space-y-1">
+                <p class="font-bold text-stone-900">Kontak &amp; Layanan Informasi</p>
+                <p class="text-stone-700">
+                  <span class="font-semibold text-stone-600">Info:</span> 0852-9911-6616
+                </p>
+                <p class="text-stone-700">
+                  <span class="font-semibold text-stone-600">CS Poster:</span> 0853-9997-7101
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-stone-100 flex items-center justify-between gap-2 text-[11px] text-stone-500">
+            <span>Simulasi order dikirim ke nomor demo portofolio REZAWEB.</span>
+            <a href="#aturan-pembayaran" class="font-bold text-terracotta-700 hover:underline shrink-0">
+              Lihat Aturan →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. RINGKASAN FASILITAS & KAPASITAS -->
+  <section id="fasilitas" class="py-12 sm:py-16 bg-white border-b border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-8">
+        <span class="inline-block px-3 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-extrabold uppercase tracking-wider mb-2">
+          Fasilitas &amp; Kapasitas
+        </span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900">
+          Nyaman untuk Keluarga, Rombongan &amp; Nampan Sharing
+        </h2>
+        <p class="text-stone-600 text-sm sm:text-base mt-1">
+          Ringkasan fasilitas utama Cabang Pettarani untuk mendukung makan bersama yang hangat dan praktis.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Kartu 1 -->
+        <article class="rounded-2xl bg-cream border border-stone-200/90 hover:border-terracotta-300 hover:shadow-md transition p-6 space-y-4">
+          <div class="w-12 h-12 rounded-2xl bg-terracotta-100 text-terracotta-700 flex items-center justify-center">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 21h18" />
+              <path d="M5 21V7l7-4 7 4v14" />
+              <path d="M9 10h2M13 10h2M9 14h2M13 14h2" />
+            </svg>
+          </div>
+          <div class="space-y-2">
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-stone-900">
+              Bangunan 2 Lantai &amp; Parkir Depan
+            </h3>
+            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+              Menempati <strong>bangunan 2 lantai</strong> dengan <strong>area parkir mobil &amp; motor di depan</strong> sehingga akses kedatangan tamu maupun rombongan lebih leluasa.
+            </p>
+          </div>
+          <div class="pt-1 flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-stone-200 text-[11px] font-bold text-stone-700">2 Lantai</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-stone-200 text-[11px] font-bold text-stone-700">Parkir Mobil &amp; Motor</span>
+          </div>
+        </article>
+
+        <!-- Kartu 2 -->
+        <article class="rounded-2xl bg-cream border border-stone-200/90 hover:border-sage-600/40 hover:shadow-md transition p-6 space-y-4">
+          <div class="w-12 h-12 rounded-2xl bg-sage-100 text-sage-700 flex items-center justify-center">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 19h16" />
+              <path d="M6 19v-7a6 6 0 0 1 12 0v7" />
+              <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+            </svg>
+          </div>
+          <div class="space-y-2">
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-stone-900">
+              Ruang AC, Balkon &amp; Kids Corner
+            </h3>
+            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+              Tersedia <strong>ruang makan ber-AC untuk keluarga</strong>, <strong>area semi-outdoor/balkon</strong> untuk suasana lebih santai, serta <strong>kids corner di dalam ruangan</strong> untuk si kecil.
+            </p>
+          </div>
+          <div class="pt-1 flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-lg bg-sage-50 border border-sage-600/20 text-[11px] font-bold text-sage-700">Ruang Ber-AC</span>
+            <span class="px-2.5 py-1 rounded-lg bg-sage-50 border border-sage-600/20 text-[11px] font-bold text-sage-700">Semi-Outdoor / Balkon</span>
+            <span class="px-2.5 py-1 rounded-lg bg-sage-50 border border-sage-600/20 text-[11px] font-bold text-sage-700">Kids Corner Indoor</span>
+          </div>
+        </article>
+
+        <!-- Kartu 3 -->
+        <article class="rounded-2xl bg-cream border border-stone-200/90 hover:border-amber-400 hover:shadow-md transition p-6 space-y-4">
+          <div class="w-12 h-12 rounded-2xl bg-gold-100 text-gold-600 flex items-center justify-center">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </div>
+          <div class="space-y-2">
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-stone-900">
+              Keluarga, Rombongan &amp; Nampan 1m
+            </h3>
+            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+              Cocok untuk <strong>makan keluarga</strong>, <strong>rombongan/arisan</strong>, dan <strong>pemesanan nampan 1 meter (sharing 4–6 orang, free 5 es teh)</strong>.
+            </p>
+          </div>
+          <div class="pt-1 flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-lg bg-gold-100 border border-amber-300/70 text-[11px] font-bold text-amber-900">Nampan 1 Meter</span>
+            <span class="px-2.5 py-1 rounded-lg bg-gold-100 border border-amber-300/70 text-[11px] font-bold text-amber-900">Sharing 4–6 Orang</span>
+            <span class="px-2.5 py-1 rounded-lg bg-gold-100 border border-amber-300/70 text-[11px] font-bold text-amber-900">Free 5 Es Teh</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. KATALOG MENU & KERANJANG INTERAKTIF -->
+  <section id="katalog-menu" class="py-12 sm:py-16 bg-cream border-b border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-terracotta-100 text-terracotta-800 text-xs font-extrabold uppercase tracking-wider mb-2">
+            Katalog &amp; Kalkulator Simulasi
+          </span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900">
+            Pilihan Menu &amp; Keranjang Pesanan
+          </h2>
+          <p class="text-stone-600 text-sm sm:text-base mt-1">
+            Filter kategori, cari menu secara langsung, lalu atur jumlah, catatan item, pajak 10%, dan ongkir simulasi.
+          </p>
+        </div>
+        <div class="text-xs text-stone-700 bg-white px-3.5 py-2.5 rounded-2xl border border-stone-200 shadow-xs shrink-0">
+          <strong>Harga belum termasuk tax 10%</strong> • Sebagian item belum termasuk nasi putih
+        </div>
+      </div>
+
+      <!-- Kontrol Pencarian & Filter Kategori -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200/90 shadow-xs mb-8 space-y-4">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.35-4.35" />
+            </svg>
+            <input
+              id="menu-search-input"
+              type="search"
+              placeholder="Cari menu, bahan, atau info nasi putih (cth: nampan, ikan, bebek, nasi putih, pisang ijo)..."
+              aria-label="Cari menu"
+              class="w-full pl-10 pr-9 py-2.5 rounded-2xl border border-stone-300 focus:border-terracotta-500 focus:ring-2 focus:ring-terracotta-200 outline-none text-xs sm:text-sm text-stone-800 bg-stone-50/60 focus:bg-white transition min-h-[42px]"
+            />
+            <button
+              id="clear-search-btn"
+              type="button"
+              aria-label="Bersihkan pencarian"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-stone-200 hover:bg-stone-300 text-stone-700 text-xs font-bold items-center justify-center cursor-pointer"
+            >
+              ✕
+            </button>
+          </div>
+          <div id="catalog-count-label" class="text-xs font-semibold text-stone-600 px-1">
+            Menampilkan menu
+          </div>
+        </div>
+
+        <!-- Tombol Filter Kategori -->
+        <div id="category-filter-bar" role="tablist" aria-label="Filter kategori menu" class="flex flex-wrap gap-2">
+          <!-- Diisi via JavaScript -->
+        </div>
+      </div>
+
+      <!-- Layout Utama: Grid Menu (kiri) + Keranjang Sticky (kanan) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+        <!-- Grid Menu -->
+        <div class="lg:col-span-7 xl:col-span-8">
+          <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- Diisi via JavaScript -->
+          </div>
+        </div>
+
+        <!-- Panel Keranjang & Simulasi Order -->
+        <aside id="panel-keranjang" aria-label="Keranjang simulasi pesanan" class="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-[116px] bg-white rounded-3xl p-5 sm:p-6 border border-stone-200/90 shadow-sm space-y-5">
+          <div class="flex items-center justify-between border-b border-stone-100 pb-3.5">
+            <div>
+              <h3 class="font-serif text-xl font-bold text-stone-900">Keranjang Simulasi</h3>
+              <p class="text-[11px] text-stone-500 mt-0.5">Bukan order langsung ke kasir/POS</p>
+            </div>
+            <button
+              id="clear-cart-btn"
+              type="button"
+              class="text-xs font-bold text-terracotta-700 hover:text-terracotta-900 hover:underline cursor-pointer py-1 px-2"
+            >
+              Kosongkan
+            </button>
+          </div>
+
+          <!-- Notifikasi Inline (bukan alert) -->
+          <div id="cart-feedback-box" class="hidden rounded-2xl px-3.5 py-2.5 text-xs font-semibold border" role="status" aria-live="polite"></div>
+
+          <!-- Daftar Item Keranjang -->
+          <div id="cart-items-container" class="space-y-3 max-h-[360px] overflow-y-auto pr-0.5">
+            <!-- Diisi via JavaScript -->
+          </div>
+
+          <!-- Tipe Order -->
+          <div class="space-y-2 pt-2 border-t border-stone-100">
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-stone-600">
+              Tipe Order
+            </label>
+            <div class="grid grid-cols-1 gap-2">
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-stone-200 hover:border-terracotta-300 cursor-pointer text-xs sm:text-sm bg-stone-50/50 has-[:checked]:bg-terracotta-50 has-[:checked]:border-terracotta-500 transition">
+                <input type="radio" name="orderType" value="Dine-in / Reservasi Meja" checked class="accent-terracotta-600 w-4 h-4" />
+                <span class="font-semibold text-stone-800">Dine-in / Reservasi Meja</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-stone-200 hover:border-terracotta-300 cursor-pointer text-xs sm:text-sm bg-stone-50/50 has-[:checked]:bg-terracotta-50 has-[:checked]:border-terracotta-500 transition">
+                <input type="radio" name="orderType" value="Take Away" class="accent-terracotta-600 w-4 h-4" />
+                <span class="font-semibold text-stone-800">Take Away</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-stone-200 hover:border-terracotta-300 cursor-pointer text-xs sm:text-sm bg-stone-50/50 has-[:checked]:bg-terracotta-50 has-[:checked]:border-terracotta-500 transition">
+                <input type="radio" name="orderType" value="Delivery Manual" class="accent-terracotta-600 w-4 h-4" />
+                <span class="font-semibold text-stone-800">Delivery Manual (bukan GoFood/GrabFood)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Zona Simulasi Ongkir Flat (muncul jelas saat Delivery Manual dipilih) -->
+          <div id="delivery-zone-box" class="hidden space-y-2 p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200/90">
+            <label for="delivery-zone-select" class="block text-xs font-extrabold text-stone-800">
+              Simulasi Ongkir Flat (Delivery Manual)
+            </label>
+            <select
+              id="delivery-zone-select"
+              class="w-full px-3 py-2.5 rounded-xl border border-stone-300 bg-white text-xs sm:text-sm font-semibold text-stone-800 focus:border-terracotta-500 outline-none min-h-[42px]"
+            >
+              <option value="panakkukang">Area Panakkukang / Pettarani (+Rp 10.000)</option>
+              <option value="makassar-lainnya">Area Makassar Lainnya (+Rp 15.000–Rp 20.000, estimasi Rp 15.000)</option>
+            </select>
+            <p class="text-[11px] text-stone-600 leading-relaxed">
+              Area Makassar Lainnya berkisar <strong>+Rp 15.000–Rp 20.000</strong> dan dikonfirmasi admin (simulasi menggunakan Rp 15.000 sebagai batas bawah).
+            </p>
+          </div>
+
+          <!-- Catatan Tambahan Pesanan -->
+          <div class="space-y-1.5">
+            <label for="order-notes-input" class="block text-xs font-extrabold uppercase tracking-wider text-stone-600">
+              Catatan Umum Pesanan / Pax / Patokan
+            </label>
+            <textarea
+              id="order-notes-input"
+              rows="2"
+              placeholder="Contoh: 5 pax jam 18.30 di ruang AC, tambah nasi putih, atau patokan alamat..."
+              class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-300 focus:border-terracotta-500 focus:ring-2 focus:ring-terracotta-200 outline-none text-xs sm:text-sm text-stone-800 bg-stone-50/60 focus:bg-white transition"
+            ></textarea>
+          </div>
+
+          <!-- Toggle Estimasi Tax 10% & Rincian Biaya -->
+          <div class="p-3.5 rounded-2xl bg-cream border border-stone-200/90 space-y-2.5 text-xs sm:text-sm">
+            <label class="flex items-center justify-between gap-2 cursor-pointer select-none">
+              <span class="font-bold text-stone-800">Sertakan Estimasi Tax 10%</span>
+              <input id="tax-toggle" type="checkbox" checked class="accent-terracotta-600 w-4 h-4 rounded cursor-pointer" />
+            </label>
+
+            <div class="flex items-center justify-between text-stone-600 pt-1 border-t border-stone-200/70">
+              <span>Subtotal Menu</span>
+              <span id="summary-subtotal" class="font-bold text-stone-900">Rp 0</span>
+            </div>
+            <div class="flex items-center justify-between text-stone-600">
+              <span id="summary-tax-label">Estimasi Tax 10% (Aktif)</span>
+              <span id="summary-tax" class="font-semibold text-stone-800">Rp 0</span>
+            </div>
+            <div class="flex items-center justify-between text-stone-600">
+              <span id="summary-ongkir-label">Simulasi Ongkir Flat</span>
+              <span id="summary-ongkir" class="font-semibold text-stone-800">Rp 0</span>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-stone-200 text-sm sm:text-base font-extrabold text-terracotta-800">
+              <span>Total Estimasi</span>
+              <span id="summary-total">Rp 0</span>
+            </div>
+          </div>
+
+          <!-- Pratinjau Format Pesan WA -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-stone-500">
+                Pratinjau Pesan WhatsApp
+              </span>
+              <span class="text-[11px] font-bold text-sage-700">Live</span>
+            </div>
+            <pre
+              id="wa-message-preview"
+              class="w-full max-h-40 overflow-y-auto p-3 rounded-2xl bg-stone-900 text-amber-50 text-[11px] leading-relaxed font-sans whitespace-pre-wrap border border-stone-800"
+            ></pre>
+          </div>
+
+          <!-- Tombol Kirim WA & Salin Ringkasan -->
+          <div class="space-y-2">
+            <button
+              id="send-wa-order-btn"
+              type="button"
+              class="w-full py-3.5 px-4 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-extrabold text-sm shadow-sm transition flex items-center justify-center gap-2 cursor-pointer min-h-[46px]"
+            >
+              <span>Kirim ke WA [SIMULASI ORDER DEMO]</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <button
+              id="copy-wa-summary-btn"
+              type="button"
+              class="w-full py-2.5 px-4 rounded-2xl bg-stone-100 hover:bg-stone-200 text-stone-800 font-bold text-xs transition cursor-pointer min-h-[40px]"
+            >
+              Salin Teks Ringkasan Simulasi
+            </button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ATURAN PEMESANAN & PEMBAYARAN JUJUR -->
+  <section id="aturan-pembayaran" class="py-12 sm:py-16 bg-white border-b border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-8">
+        <span class="inline-block px-3 py-1 rounded-full bg-terracotta-100 text-terracotta-800 text-xs font-extrabold uppercase tracking-wider mb-2">
+          Aturan Pemesanan &amp; Pembayaran Jujur
+        </span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900">
+          Metode Bayar, Tipe Order &amp; Simulasi Ongkir Flat
+        </h2>
+        <p class="text-stone-600 text-sm sm:text-base mt-1">
+          Disusun transparan agar alur simulasi katalog sesuai dengan praktik pemesanan manual dan konfirmasi admin.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Metode Pembayaran + Kotak QRIS Dummy -->
+        <div class="lg:col-span-2 rounded-3xl bg-cream border border-stone-200/90 p-6 space-y-5">
+          <div class="space-y-2">
+            <h3 class="font-serif text-xl font-bold text-stone-900">1. Metode Pembayaran &amp; Konfirmasi Bukti</h3>
+            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+              Pembayaran dapat dilakukan secara <strong>tunai di kasir</strong> atau menggunakan <strong>QRIS statis</strong> dengan <strong>konfirmasi bukti bayar lewat WA</strong>.
+            </p>
+          </div>
+
+          <!-- Kotak Simulasi QRIS Statis Dummy -->
+          <div class="rounded-2xl bg-white border-2 border-dashed border-terracotta-300 p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-5">
+            <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-2xl bg-stone-900 text-white p-3 flex flex-col items-center justify-center text-center shrink-0 border border-stone-700">
+              <!-- Pola QR Dummy SVG Inline -->
+              <svg class="w-20 h-20 text-amber-200 mb-1.5" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+                <rect x="4" y="4" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="4" />
+                <rect x="10" y="10" width="6" height="6" rx="1" />
+                <rect x="42" y="4" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="4" />
+                <rect x="48" y="10" width="6" height="6" rx="1" />
+                <rect x="4" y="42" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="4" />
+                <rect x="10" y="48" width="6" height="6" rx="1" />
+                <rect x="28" y="8" width="6" height="6" />
+                <rect x="28" y="20" width="6" height="6" />
+                <rect x="8" y="28" width="6" height="6" />
+                <rect x="20" y="28" width="8" height="6" />
+                <rect x="34" y="30" width="10" height="6" />
+                <rect x="50" y="28" width="8" height="8" />
+                <rect x="28" y="42" width="6" height="14" />
+                <rect x="40" y="42" width="18" height="6" />
+                <rect x="42" y="52" width="8" height="8" />
+              </svg>
+              <span class="text-[10px] font-extrabold tracking-wider text-amber-300 leading-tight">
+                CONTOH QRIS DEMO<br />JANGAN DITRANSFER
+              </span>
+            </div>
+
+            <div class="space-y-2 text-center sm:text-left">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-terracotta-100 text-terracotta-800 text-[11px] font-extrabold">
+                CONTOH QRIS DEMO — JANGAN DITRANSFER
+              </span>
+              <h4 class="font-bold text-sm sm:text-base text-stone-900">
+                Simulasi QRIS Statis &amp; Bukti Bayar via WA
+              </h4>
+              <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                Kode di samping hanyalah ilustrasi simulasi katalog portofolio. Pada alur pemesanan sebenarnya, pelanggan dapat membayar <strong>tunai di kasir</strong> atau scan <strong>QRIS statis</strong> lalu mengirim <strong>bukti bayar lewat WA</strong> untuk verifikasi admin.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tipe Order & Simulasi Ongkir Flat -->
+        <div class="rounded-3xl bg-cream border border-stone-200/90 p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <h3 class="font-serif text-xl font-bold text-stone-900">2. Tipe Order &amp; Ongkir</h3>
+
+            <div class="space-y-2 text-xs sm:text-sm text-stone-700">
+              <p class="font-bold text-stone-900">Pilihan Tipe Order:</p>
+              <ul class="space-y-1.5 text-stone-600 list-disc pl-4">
+                <li><strong>Dine-in / Reservasi Meja</strong></li>
+                <li><strong>Take Away</strong></li>
+                <li><strong>Delivery Manual</strong> (bukan auto-dispatch GoFood/GrabFood)</li>
+              </ul>
+            </div>
+
+            <div class="pt-3 border-t border-stone-200/80 space-y-2 text-xs sm:text-sm">
+              <p class="font-bold text-stone-900">Simulasi Ongkir Flat:</p>
+              <div class="p-3 rounded-2xl bg-white border border-stone-200 space-y-1.5 text-xs">
+                <div class="flex justify-between gap-2">
+                  <span class="text-stone-600">Panakkukang / Pettarani</span>
+                  <span class="font-extrabold text-terracotta-700">+Rp 10.000</span>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <span class="text-stone-600">Makassar Lainnya</span>
+                  <span class="font-extrabold text-terracotta-700">+Rp 15.000–Rp 20.000</span>
+                </div>
+                <p class="text-[11px] text-stone-500 pt-1">
+                  Tarif area Makassar lainnya dikonfirmasi admin sesuai jarak &amp; kondisi pengiriman manual.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-stone-500">
+            Ingat: seluruh simulasi tetap belum termasuk <strong>tax 10%</strong> kecuali diaktifkan pada kalkulator keranjang.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PANDUAN SINGKAT UNTUK ROMBONGAN, EVENT & CATATAN ALERGI/PREFERENSI -->
+  <section id="panduan-rombongan" class="py-12 sm:py-16 bg-cream border-b border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-8">
+        <span class="inline-block px-3 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-extrabold uppercase tracking-wider mb-2">
+          Panduan Rombongan &amp; Preferensi
+        </span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900">
+          Rombongan, Event, Preferensi Rasa &amp; Transparansi
+        </h2>
+        <p class="text-stone-600 text-sm sm:text-base mt-1">
+          Catatan praktis sebelum pemesanan acara maupun penyesuaian tingkat pedas, kuah, dan porsi nasi.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="rounded-3xl bg-white border border-stone-200/90 p-6 space-y-3 shadow-xs">
+          <div class="w-10 h-10 rounded-xl bg-terracotta-100 text-terracotta-700 font-bold flex items-center justify-center">
+            🎉
+          </div>
+          <h3 class="font-serif text-lg font-bold text-stone-900">Pre-Order Rombongan &amp; Event</h3>
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+            Untuk <strong>Nampan 1 Meter</strong>, <strong>rapat kantor</strong>, <strong>arisan</strong>, atau <strong>acara keluarga</strong>, disarankan melakukan <strong>pre-order / booking awal</strong> serta konfirmasi ketersediaan &amp; waktu saji lewat WA.
+          </p>
+        </div>
+
+        <div class="rounded-3xl bg-white border border-stone-200/90 p-6 space-y-3 shadow-xs">
+          <div class="w-10 h-10 rounded-xl bg-sage-100 text-sage-700 font-bold flex items-center justify-center">
+            🌶️
+          </div>
+          <h3 class="font-serif text-lg font-bold text-stone-900">Kepedasan, Kuah &amp; Porsi Nasi</h3>
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+            Tuliskan catatan <strong>tingkat kepedasan (original / pedas / sambal terpisah)</strong>, <strong>request kuah/sambal</strong>, serta <strong>catatan porsi/nasi putih</strong> (atau info alergi bahan tertentu) pada kolom catatan item maupun pesanan.
+          </p>
+        </div>
+
+        <div class="rounded-3xl bg-white border border-stone-200/90 p-6 space-y-3 shadow-xs">
+          <div class="w-10 h-10 rounded-xl bg-gold-100 text-gold-600 font-bold flex items-center justify-center">
+            ⚖️
+          </div>
+          <h3 class="font-serif text-lg font-bold text-stone-900">Kebijakan Transparansi Demo</h3>
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+            Halaman simulasi ini <strong>tidak mengklaim stok real-time</strong>, <strong>tidak terintegrasi langsung dengan POS/kasir</strong>, dan <strong>tidak menerapkan potongan promo otomatis</strong> tanpa konfirmasi admin.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 & 8. ESTIMASI WAKTU LAYANAN + CHECKLIST INTERAKTIF + FAQ ACCORDION -->
+  <section id="waktu-layanan" class="py-12 sm:py-16 bg-white border-b border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <!-- 7. Estimasi Waktu Layanan & Rekomendasi Waktu Kunjungan -->
+      <div>
+        <div class="max-w-2xl mb-8">
+          <span class="inline-block px-3 py-1 rounded-full bg-terracotta-100 text-terracotta-800 text-xs font-extrabold uppercase tracking-wider mb-2">
+            Estimasi Waktu &amp; Kunjungan
+          </span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900">
+            Waktu Layanan, Persiapan Menu &amp; Checklist WA
+          </h2>
+          <p class="text-stone-600 text-sm sm:text-base mt-1">
+            Panduan memilih waktu kunjungan yang nyaman dan memastikan detail pesanan lengkap sebelum dikirim ke WA.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Jam Ramai vs Jam Santai -->
+          <div class="rounded-3xl bg-cream border border-stone-200/90 p-6 space-y-4">
+            <h3 class="font-serif text-lg font-bold text-stone-900">Jam Ramai vs Jam Lebih Santai</h3>
+            <div class="space-y-3 text-xs sm:text-sm">
+              <div class="p-3.5 rounded-2xl bg-white border border-stone-200">
+                <p class="font-bold text-terracotta-800">Jam Ramai Umum</p>
+                <p class="text-stone-600 mt-0.5 leading-relaxed">
+                  Waktu <strong>makan siang</strong> dan <strong>makan malam akhir pekan</strong> cenderung lebih padat untuk keluarga maupun rombongan.
+                </p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white border border-stone-200">
+                <p class="font-bold text-sage-700">Waktu Lebih Santai</p>
+                <p class="text-stone-600 mt-0.5 leading-relaxed">
+                  Kunjungan <strong>di luar jam puncak</strong> (setelah jam makan siang atau lebih awal di sore hari) umumnya lebih leluasa memilih meja.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Estimasi Persiapan per Kategori -->
+          <div class="rounded-3xl bg-cream border border-stone-200/90 p-6 space-y-4">
+            <h3 class="font-serif text-lg font-bold text-stone-900">Estimasi Persiapan Kategori</h3>
+            <ul class="space-y-3 text-xs sm:text-sm text-stone-700">
+              <li class="p-3.5 rounded-2xl bg-white border border-stone-200">
+                <span class="font-bold text-sage-700 block">Minuman &amp; Dessert: Lebih Cepat</span>
+                <span class="text-stone-600 text-xs">Es teh, es jeruk, dan es pisang ijo relatif cepat disiapkan.</span>
+              </li>
+              <li class="p-3.5 rounded-2xl bg-white border border-stone-200">
+                <span class="font-bold text-terracotta-800 block">Olahan Ikan, Bebek &amp; Nampan: Lebih Lama</span>
+                <span class="text-stone-600 text-xs">Menu bakar/olahan ikan, bebek, dan nampan 1 meter memerlukan waktu masak lebih lama agar matang merata.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Checklist Interaktif Singkat Sebelum Klik Kirim WA -->
+          <div class="rounded-3xl bg-cream border border-stone-200/90 p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-serif text-lg font-bold text-stone-900">Checklist Sebelum Kirim WA</h3>
+              <span id="checklist-progress-badge" class="px-2.5 py-0.5 rounded-full bg-white border border-stone-200 text-[11px] font-bold text-stone-700">
+                0 / 4 Siap
+              </span>
+            </div>
+            <p class="text-xs text-stone-600">
+              Centang poin berikut agar simulasi pesanan Anda lebih jelas:
+            </p>
+            <div class="space-y-2.5 text-xs sm:text-sm">
+              <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-stone-200 cursor-pointer">
+                <input type="checkbox" class="wa-checklist-item accent-sage-600 w-4 h-4 mt-0.5 shrink-0 cursor-pointer" />
+                <span class="text-stone-700"><strong>Jumlah pax</strong> sudah sesuai (termasuk sharing nampan &amp; porsi nasi)</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-stone-200 cursor-pointer">
+                <input type="checkbox" class="wa-checklist-item accent-sage-600 w-4 h-4 mt-0.5 shrink-0 cursor-pointer" />
+                <span class="text-stone-700"><strong>Tipe order</strong> sudah dipilih (Dine-in / Take Away / Delivery Manual)</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-stone-200 cursor-pointer">
+                <input type="checkbox" class="wa-checklist-item accent-sage-600 w-4 h-4 mt-0.5 shrink-0 cursor-pointer" />
+                <span class="text-stone-700"><strong>Patokan alamat</strong> jelas bila memilih Delivery Manual</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-stone-200 cursor-pointer">
+                <input type="checkbox" class="wa-checklist-item accent-sage-600 w-4 h-4 mt-0.5 shrink-0 cursor-pointer" />
+                <span class="text-stone-700"><strong>Catatan sambal / pedas / kuah</strong> sudah dicantumkan</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. FAQ SINGKAT KHUSUS RESTO & SIMULASI ORDER (ACCORDION SMOOTH) -->
+      <div class="bg-cream rounded-3xl p-6 sm:p-8 border border-stone-200/90">
+        <div class="max-w-2xl mb-6">
+          <span class="inline-block px-3 py-1 rounded-full bg-gold-100 text-gold-600 text-xs font-extrabold uppercase tracking-wider mb-2">
+            FAQ Singkat
+          </span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900">
+            Pertanyaan Umum Resto &amp; Simulasi Order
+          </h2>
+        </div>
+
+        <div id="faq-accordion-list" class="space-y-3">
+          <!-- Diisi via JavaScript -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. RINGKASAN PAKET WEBSITE UMKM REZAWEB (CTA DI BAGIAN BAWAH DEMO) -->
+  <section id="paket-rezaweb" class="py-14 sm:py-16 bg-gradient-to-br from-stone-900 via-stone-900 to-terracotta-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div class="max-w-2xl space-y-2">
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30 text-xs font-extrabold uppercase tracking-wider">
+            REZAWEB.ID • Jasa Web UMKM
+          </span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold tracking-tight">
+            Paket Website UMKM untuk Usaha Kuliner &amp; Bisnis Anda
+          </h2>
+          <p class="text-stone-300 text-sm sm:text-base">
+            Halaman ini adalah studi kasus demo untuk Kampoeng Kuliner Makassar — Cabang Pettarani. Pilih jenjang solusi yang paling sesuai tahap usaha Anda.
+          </p>
+        </div>
+
+        <button
+          id="cta-penawaran-umum-btn"
+          type="button"
+          class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-extrabold text-sm shadow-md transition shrink-0 cursor-pointer min-h-[46px]"
+        >
+          <span>Minta Penawaran Serupa via WA</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Paket 1 -->
+        <div class="rounded-3xl bg-white/5 border border-white/15 p-6 flex flex-col justify-between space-y-6">
+          <div class="space-y-3">
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-white/10 text-amber-200 text-[11px] font-bold">
+              Paket 1 • Ringan &amp; Cepat
+            </span>
+            <h3 class="font-serif text-xl font-bold text-white">Katalog Statis (GitHub Pages / WA Order)</h3>
+            <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+              Cocok untuk UMKM yang ingin katalog produk/menu responsif, kalkulator estimasi ringan, dan alur order terformat ke WhatsApp tanpa biaya server bulanan kompleks.
+            </p>
+            <ul class="space-y-1.5 text-xs text-stone-200 pt-1">
+              <li>• Desain responsif HP &amp; desktop</li>
+              <li>• Filter kategori, pencarian &amp; keranjang WA</li>
+              <li>• Hosting statis (GitHub Pages / sejenis)</li>
+            </ul>
+          </div>
+          <button
+            type="button"
+            data-paket-name="Katalog Statis (GitHub Pages / WA Order)"
+            class="paket-wa-btn w-full py-3 px-4 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm border border-white/20 transition cursor-pointer min-h-[44px]"
+          >
+            Minta Penawaran Serupa via WA
+          </button>
+        </div>
+
+        <!-- Paket 2 -->
+        <div class="rounded-3xl bg-white/10 border-2 border-amber-400/70 p-6 flex flex-col justify-between space-y-6 shadow-lg">
+          <div class="space-y-3">
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-amber-400/20 text-amber-300 text-[11px] font-extrabold">
+              Paket 2 • Brand &amp; Kredibilitas
+            </span>
+            <h3 class="font-serif text-xl font-bold text-white">Company Profile Bisnis</h3>
+            <p class="text-xs sm:text-sm text-stone-200 leading-relaxed">
+              Ideal untuk usaha kuliner, cabang resto, dan bisnis jasa yang membutuhkan profil lengkap, fasilitas, lokasi peta, FAQ, katalog unggulan, dan domain kustom.
+            </p>
+            <ul class="space-y-1.5 text-xs text-stone-100 pt-1">
+              <li>• Struktur informasi bisnis &amp; cabang lengkap</li>
+              <li>• Katalog interaktif &amp; integrasi tautan peta/WA</li>
+              <li>• Optimasi tampilan &amp; struktur SEO dasar</li>
+            </ul>
+          </div>
+          <button
+            type="button"
+            data-paket-name="Company Profile Bisnis"
+            class="paket-wa-btn w-full py-3 px-4 rounded-2xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-extrabold text-xs sm:text-sm transition cursor-pointer min-h-[44px]"
+          >
+            Minta Penawaran Serupa via WA
+          </button>
+        </div>
+
+        <!-- Paket 3 -->
+        <div class="rounded-3xl bg-white/5 border border-white/15 p-6 flex flex-col justify-between space-y-6">
+          <div class="space-y-3">
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-white/10 text-amber-200 text-[11px] font-bold">
+              Paket 3 • Skala Kustom
+            </span>
+            <h3 class="font-serif text-xl font-bold text-white">Custom Web App (VPS/backend)</h3>
+            <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+              Dirancang untuk kebutuhan khusus seperti manajemen data terpusat, alur reservasi/pesanan terstruktur, panel admin, dan deployment di VPS atau backend pilihan.
+            </p>
+            <ul class="space-y-1.5 text-xs text-stone-200 pt-1">
+              <li>• Arsitektur backend &amp; database sesuai alur kerja</li>
+              <li>• Deployment VPS / layanan cloud terkelola</li>
+              <li>• Pengembangan fitur bertahap sesuai kebutuhan</li>
+            </ul>
+          </div>
+          <button
+            type="button"
+            data-paket-name="Custom Web App (VPS/backend)"
+            class="paket-wa-btn w-full py-3 px-4 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm border border-white/20 transition cursor-pointer min-h-[44px]"
+          >
+            Minta Penawaran Serupa via WA
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10B. FOOTER LENGKAP -->
+  <footer class="bg-stone-950 text-stone-300 py-10 border-t border-stone-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-stone-800/90 text-xs sm:text-sm">
+        <div class="space-y-2">
+          <h3 class="font-serif text-lg font-bold text-white">
+            Kampoeng Kuliner Makassar — Cabang Pettarani
+          </h3>
+          <p class="text-stone-400 leading-relaxed">
+            Jl. Andi Pangeran Pettarani II No.1b, Tamamaung, Kec. Panakkukang, Makassar
+          </p>
+          <p class="text-stone-400">
+            Buka 11.00–22.00 WITA • Info: 0852-9911-6616 • CS Poster: 0853-9997-7101
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <p class="font-bold text-white">Peta &amp; Media Sosial (Placeholder Demo)</p>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Kampoeng+Kuliner+Makassar+Pettarani"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-terracotta-600 hover:bg-terracotta-700 text-white font-bold text-xs transition"
+            >
+              <span>Buka di Google Maps</span>
+            </a>
+            <span class="px-3 py-2 rounded-xl bg-stone-900 border border-stone-800 text-stone-400 text-xs font-medium">
+              Instagram (@placeholder.demo)
+            </span>
+            <span class="px-3 py-2 rounded-xl bg-stone-900 border border-stone-800 text-stone-400 text-xs font-medium">
+              TikTok (@placeholder.demo)
+            </span>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <p class="font-bold text-white">Kredit Portofolio</p>
+          <p class="text-stone-400 leading-relaxed">
+            Konsep demo katalog UMKM dibuat oleh <strong class="text-amber-300">REZAWEB (REZAWEB.ID)</strong>. Harga belum termasuk tax 10%; harga &amp; ketersediaan asli dapat berubah sewaktu-waktu.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
+        <p>© <span id="footer-year">2026</span> REZAWEB.ID — Demo Katalog Kampoeng Kuliner Makassar (Cabang Pettarani).</p>
+        <a href="#" class="text-stone-400 hover:text-white transition font-semibold">Kembali ke atas ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Konstanta nomor WhatsApp tujuan simulasi order demo & penawaran REZAWEB.ID
+      const DEMO_WA_NUMBER = '6285299116616';
+      const TAX_RATE = 0.10;
+      const ONGKIR_PANAKKUKANG = 10000;
+      const ONGKIR_MAKASSAR_LAINNYA = 15000; // Batas bawah simulasi untuk rentang Rp 15.000–Rp 20.000
+
+      // Kategori filter sesuai kebutuhan katalog
+      const CATEGORIES = [
+        'Semua',
+        'Paket & Nampan 1m',
+        'Olahan Ikan & Bebek',
+        'Menu Utama',
+        'Minuman & Dessert'
+      ];
+
+      // Data menu simulasi (tanpa file foto eksternal; menggunakan ilustrasi SVG inline per jenis hidangan)
+      // riceStatus: 'included' | 'excluded' | 'none'
+      const MENU_ITEMS = [
+        {
+          id: 'nampan-1m-sharing',
+          name: 'Nampan Kuliner 1 Meter (Sharing 4–6 Orang)',
+          category: 'Paket & Nampan 1m',
+          price: 285000,
+          prepEstimate: '±25–35 mnt',
+          riceStatus: 'excluded',
+          specialBadge: 'Sharing 4–6 Orang • Free 5 Es Teh',
+          visualType: 'nampan',
+          description: 'Paket nampan panjang untuk makan bersama 4–6 orang lengkap dengan aneka lauk, sambal, dan lalapan. Bonus free 5 es teh. Belum termasuk nasi putih.'
+        },
+        {
+          id: 'nampan-arisan-keluarga',
+          name: 'Nampan Rombongan & Arisan Keluarga',
+          category: 'Paket & Nampan 1m',
+          price: 345000,
+          prepEstimate: '±30–40 mnt',
+          riceStatus: 'excluded',
+          specialBadge: 'Free 5 Es Teh',
+          visualType: 'nampan',
+          description: 'Pilihan praktis untuk kumpul keluarga, arisan, atau rapat santai di ruang AC maupun balkon. Free 5 es teh. Belum termasuk nasi putih.'
+        },
+        {
+          id: 'ikan-bakar-rica',
+          name: 'Ikan Bakar Rica Khas Makassar',
+          category: 'Olahan Ikan & Bebek',
+          price: 68000,
+          prepEstimate: '±20–30 mnt',
+          riceStatus: 'excluded',
+          specialBadge: 'Masak Lebih Lama',
+          visualType: 'ikan',
+          description: 'Olahan ikan bakar dengan balutan bumbu rica aromatik yang gurih segar. Belum termasuk nasi putih.'
+        },
+        {
+          id: 'ikan-kuah-asam',
+          name: 'Ikan Kuah Asam Makassar',
+          category: 'Olahan Ikan & Bebek',
+          price: 65000,
+          prepEstimate: '±20–25 mnt',
+          riceStatus: 'excluded',
+          specialBadge: 'Masak Lebih Lama',
+          visualType: 'ikan',
+          description: 'Potongan ikan dalam kuah kuning asam segar berempah khas pesisir. Belum termasuk nasi putih.'
+        },
+        {
+          id: 'bebek-goreng-rempah',
+          name: 'Bebek Goreng Rempah Renyah',
+          category: 'Olahan Ikan & Bebek',
+          price: 44000,
+          prepEstimate: '±20–30 mnt',
+          riceStatus: 'excluded',
+          specialBadge: 'Masak Lebih Lama',
+          visualType: 'bebek',
+          description: 'Bebek berbumbu rempah yang digoreng hingga renyah di luar dan empuk di dalam. Belum termasuk nasi putih.'
+        },
+        {
+          id: 'paket-ayam-penyet-nasi',
+          name: 'Paket Nasi Ayam Goreng Sambal Lalap',
+          category: 'Menu Utama',
+          price: 29000,
+          prepEstimate: '±12–18 mnt',
+          riceStatus: 'included',
+          specialBadge: 'Sudah Termasuk Nasi Putih',
+          visualType: 'ayam',
+          description: 'Ayam goreng gurih disajikan dengan sambal dan lalapan segar. Sudah termasuk nasi putih.'
+        },
+        {
+          id: 'ayam-bakar-kecap-rempah',
+          name: 'Ayam Bakar Kecap & Rempah',
+          category: 'Menu Utama',
+          price: 36000,
+          prepEstimate: '±18–25 mnt',
+          riceStatus: 'excluded',
+          specialBadge: 'Belum Termasuk Nasi Putih',
+          visualType: 'ayam',
+          description: 'Ayam bakar manis gurih dengan sentuhan rempah Nusantara. Belum termasuk nasi putih.'
+        },
+        {
+          id: 'cah-kangkung-bawang',
+          name: 'Cah Kangkung Bawang Putih',
+          category: 'Menu Utama',
+          price: 18000,
+          prepEstimate: '±10–15 mnt',
+          riceStatus: 'none',
+          specialBadge: 'Pelengkap Meja',
+          visualType: 'sayur',
+          description: 'Tumis kangkung hijau segar dengan aroma bawang putih yang pas untuk teman lauk keluarga.'
+        },
+        {
+          id: 'nasi-putih-hangat',
+          name: 'Nasi Putih Hangat (Per Porsi)',
+          category: 'Menu Utama',
+          price: 7000,
+          prepEstimate: '±5–10 mnt',
+          riceStatus: 'included',
+          specialBadge: 'Nasi Putih',
+          visualType: 'nasi',
+          description: 'Tambahan nasi putih hangat untuk melengkapi menu olahan ikan, bebek, ayam, atau nampan sharing.'
+        },
+        {
+          id: 'es-pisang-ijo',
+          name: 'Es Pisang Ijo Khas Makassar',
+          category: 'Minuman & Dessert',
+          price: 22000,
+          prepEstimate: '±5–10 mnt',
+          riceStatus: 'none',
+          specialBadge: 'Dessert Cepat',
+          visualType: 'dessert',
+          description: 'Pisang berbalut adonan hijau lembut dengan bubur sumsum, sirup merah, dan es serut menyegarkan.'
+        },
+        {
+          id: 'es-teh-es-jeruk',
+          name: 'Es Teh Manis / Es Jeruk Segar',
+          category: 'Minuman & Dessert',
+          price: 10000,
+          prepEstimate: '±5 mnt',
+          riceStatus: 'none',
+          specialBadge: 'Minuman Cepat',
+          visualType: 'minuman',
+          description: 'Minuman dingin segar pendamping makan siang maupun malam di ruang AC atau balkon.'
+        }
+      ];
+
+      // Data FAQ wajib
+      const FAQ_ITEMS = [
+        {
+          q: 'Kenapa harga belum termasuk tax 10%?',
+          a: 'Pada simulasi katalog ini, harga dasar menu ditampilkan terpisah agar perhitungan subtotal dan estimasi tax 10% terlihat jelas. Anda dapat menyalakan atau mematikan toggle estimasi tax 10% di panel keranjang untuk melihat perbedaannya.'
+        },
+        {
+          q: 'Apakah menu ikan/nampan sudah termasuk nasi putih?',
+          a: 'Tidak otomatis. Sebagian besar item pada simulasi ini (termasuk olahan ikan, bebek, dan paket nampan) belum termasuk nasi putih, kecuali item yang secara eksplisit tercantum sudah termasuk nasi putih. Anda bisa menambahkan porsi nasi putih atau menuliskannya di catatan.'
+        },
+        {
+          q: 'Bisa pesan mendadak untuk rombongan / arisan?',
+          a: 'Untuk jumlah tamu besar, arisan, rapat kantor, atau pemesanan Nampan 1 Meter, sangat disarankan melakukan pre-order / booking awal lewat WA agar ketersediaan dan waktu saji dapat dikonfirmasi dengan baik.'
+        },
+        {
+          q: 'Bagaimana alur kirim bukti bayar QRIS statis & cek ongkir manual?',
+          a: 'Pada simulasi ini tersedia kotak contoh QRIS demo (jangan ditransfer). Pada alur pemesanan asli, setelah memilih metode pembayaran (tunai di kasir atau QRIS statis) serta tipe order (termasuk Delivery Manual dengan simulasi ongkir flat Panakkukang/Pettarani +Rp 10.000 atau Makassar Lainnya +Rp 15.000–Rp 20.000), Anda mengirimkan ringkasan dan bukti bayar ke WA untuk dikonfirmasi admin.'
+        }
+      ];
+
+      // State aplikasi terpusat
+      const state = {
+        selectedCategory: 'Semua',
+        searchQuery: '',
+        cart: [
+          { id: 'nampan-1m-sharing', qty: 1, note: '' }
+        ],
+        orderType: 'Dine-in / Reservasi Meja',
+        deliveryZone: 'panakkukang',
+        includeTax: true,
+        orderNotes: ''
+      };
+
+      // Format angka ke Rupiah Indonesia
+      function formatRupiah(amount) {
+        const safeNum = Number.isFinite(amount) ? Math.round(amount) : 0;
+        return 'Rp ' + safeNum.toLocaleString('id-ID');
+      }
+
+      // Escape karakter HTML untuk keamanan rendering teks input user
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Ilustrasi SVG inline sederhana per jenis hidangan (tanpa file foto eksternal)
+      function renderDishVisual(visualType) {
+        const configs = {
+          nampan: {
+            bg: 'from-amber-100 via-terracotta-50 to-orange-100',
+            accent: 'text-terracotta-700',
+            label: 'NAMPAN 1M',
+            path: '<ellipse cx="32" cy="36" rx="24" ry="9" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 33c2-7 10-12 20-12s18 5 20 12" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="24" cy="35" r="3" fill="currentColor"/><circle cx="32" cy="37" r="3" fill="currentColor"/><circle cx="40" cy="35" r="3" fill="currentColor"/>'
+          },
+          ikan: {
+            bg: 'from-sky-50 via-amber-50 to-terracotta-100',
+            accent: 'text-terracotta-700',
+            label: 'OLAHAN IKAN',
+            path: '<path d="M12 32c6-9 17-12 28-6l8-5-3 11 3 11-8-5c-11 6-22 3-28-6Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="22" cy="30" r="2" fill="currentColor"/>'
+          },
+          bebek: {
+            bg: 'from-orange-50 via-amber-100 to-stone-100',
+            accent: 'text-terracotta-800',
+            label: 'BEBEK REMPAH',
+            path: '<path d="M16 40c0-8 7-14 16-14h8c5 0 8-4 8-8 4 1 6 5 6 9 0 7-5 13-12 13H16Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M22 40v6M28 40v6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>'
+          },
+          ayam: {
+            bg: 'from-terracotta-50 via-amber-50 to-gold-100',
+            accent: 'text-terracotta-700',
+            label: 'MENU UTAMA',
+            path: '<path d="M18 38c0-9 7-16 16-16 6 0 11 3 13 8-3 6-9 10-17 10H18Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="15" cy="41" r="3.5" fill="none" stroke="currentColor" stroke-width="2.2"/>'
+          },
+          sayur: {
+            bg: 'from-sage-50 via-emerald-50 to-lime-100',
+            accent: 'text-sage-700',
+            label: 'SAYUR & PELENGKAP',
+            path: '<path d="M16 36c6-12 18-18 32-18-2 14-10 24-24 26l-8 6-3-3 3-11Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>'
+          },
+          nasi: {
+            bg: 'from-stone-50 via-amber-50 to-orange-50',
+            accent: 'text-stone-700',
+            label: 'NASI PUTIH',
+            path: '<path d="M16 34h32c0 8-7 14-16 14s-16-6-16-14Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M20 34c0-7 5-12 12-12s12 5 12 12" fill="none" stroke="currentColor" stroke-width="2.2"/>'
+          },
+          dessert: {
+            bg: 'from-sage-50 via-rose-50 to-amber-100',
+            accent: 'text-sage-700',
+            label: 'DESSERT KHAS',
+            path: '<path d="M20 24h24l-3 22H23l-3-22Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M18 24h28M26 24l3-7h6l3 7" fill="none" stroke="currentColor" stroke-width="2.2"/>'
+          },
+          minuman: {
+            bg: 'from-amber-50 via-sage-50 to-yellow-100',
+            accent: 'text-sage-700',
+            label: 'MINUMAN SEGAR',
+            path: '<path d="M22 20h20l-2 26H24l-2-26Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M34 20l4-8h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'
+          }
+        };
+
+        const cfg = configs[visualType] || configs.ayam;
+        return `
+          <div class="w-full h-28 rounded-2xl bg-gradient-to-br ${cfg.bg} border border-stone-200/70 flex items-center justify-between px-4 relative overflow-hidden">
+            <span class="text-[10px] font-extrabold tracking-widest uppercase px-2.5 py-1 rounded-full bg-white/85 ${cfg.accent} border border-white">
+              ${cfg.label}
+            </span>
+            <svg class="w-16 h-16 ${cfg.accent} shrink-0" viewBox="0 0 64 64" aria-hidden="true">
+              ${cfg.path}
+            </svg>
+          </div>
+        `;
+      }
+
+      // Badge status nasi putih pada kartu menu
+      function renderRiceBadge(riceStatus) {
+        if (riceStatus === 'included') {
+          return `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-sage-100 text-sage-700 text-[11px] font-bold">Termasuk Nasi Putih</span>`;
+        }
+        if (riceStatus === 'excluded') {
+          return `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[11px] font-bold">Belum Termasuk Nasi Putih</span>`;
+        }
+        return `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-stone-100 text-stone-600 text-[11px] font-semibold">Tanpa Nasi Putih</span>`;
+      }
+
+      // Perbarui badge jam buka berdasarkan waktu WITA (11.00–22.00)
+      function updateWitaStatus() {
+        const badge = document.getElementById('wita-status-badge');
+        const dot = document.getElementById('wita-status-dot');
+        const label = document.getElementById('wita-status-text');
+        if (!badge || !dot || !label) return;
+
+        try {
+          const fmt = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Makassar',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+          });
+          const parts = fmt.formatToParts(new Date());
+          const hour = Number(parts.find((p) => p.type === 'hour')?.value || 0);
+          const minute = Number(parts.find((p) => p.type === 'minute')?.value || 0);
+          const mins = hour * 60 + minute;
+          const isOpen = mins >= 11 * 60 && mins < 22 * 60;
+          const clock = `${String(hour).padStart(2, '0')}.${String(minute).padStart(2, '0')} WITA`;
+
+          badge.className = isOpen
+            ? 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sage-600 text-white text-[11px] font-bold'
+            : 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/25 text-amber-200 border border-amber-400/30 text-[11px] font-bold';
+          dot.className = isOpen ? 'w-2 h-2 rounded-full bg-emerald-200' : 'w-2 h-2 rounded-full bg-amber-300';
+          label.textContent = isOpen ? `Buka • ${clock}` : `Tutup • ${clock}`;
+        } catch (err) {
+          label.textContent = '11.00–22.00 WITA';
+        }
+      }
+
+      // Render tombol filter kategori
+      function renderCategoryFilters() {
+        const bar = document.getElementById('category-filter-bar');
+        if (!bar) return;
+
+        bar.innerHTML = CATEGORIES.map((cat) => {
+          const active = state.selectedCategory === cat;
+          return `
+            <button
+              type="button"
+              role="tab"
+              aria-selected="${active}"
+              data-category="${escapeHtml(cat)}"
+              class="category-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer min-h-[38px] ${
+                active
+                  ? 'bg-terracotta-600 text-white shadow-xs'
+                  : 'bg-cream hover:bg-terracotta-50 text-stone-700 border border-stone-200'
+              }"
+            >
+              ${escapeHtml(cat)}
+            </button>
+          `;
+        }).join('');
+
+        bar.querySelectorAll('.category-filter-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const cat = btn.getAttribute('data-category');
+            if (!cat) return;
+            state.selectedCategory = cat;
+            renderCategoryFilters();
+            renderMenuGrid();
+          });
+        });
+      }
+
+      // Ambil daftar menu terfilter berdasarkan kategori & kata kunci pencarian
+      function getFilteredMenus() {
+        const q = (state.searchQuery || '').trim().toLowerCase();
+        return MENU_ITEMS.filter((item) => {
+          const matchCategory = state.selectedCategory === 'Semua' || item.category === state.selectedCategory;
+          if (!matchCategory) return false;
+          if (!q) return true;
+
+          const riceText = item.riceStatus === 'included'
+            ? 'termasuk nasi putih sudah termasuk nasi'
+            : item.riceStatus === 'excluded'
+              ? 'belum termasuk nasi putih tanpa nasi'
+              : 'tanpa nasi putih';
+
+          const hay = `${item.name} ${item.category} ${item.description} ${item.specialBadge || ''} ${riceText}`.toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      // Render kartu menu
+      function renderMenuGrid() {
+        const grid = document.getElementById('menu-grid');
+        const countLabel = document.getElementById('catalog-count-label');
+        if (!grid) return;
+
+        const items = getFilteredMenus();
+        if (countLabel) {
+          countLabel.textContent = `${items.length} menu ditampilkan`;
+        }
+
+        if (items.length === 0) {
+          grid.innerHTML = `
+            <div class="col-span-full bg-white rounded-3xl p-8 border border-stone-200 text-center space-y-3">
+              <p class="font-serif text-lg font-bold text-stone-900">Menu tidak ditemukan</p>
+              <p class="text-xs sm:text-sm text-stone-600">
+                Coba gunakan kata kunci lain atau reset filter kategori.
+              </p>
+              <button
+                id="reset-menu-filter-btn"
+                type="button"
+                class="px-4 py-2.5 rounded-xl bg-terracotta-600 hover:bg-terracotta-700 text-white text-xs font-bold cursor-pointer"
+              >
+                Tampilkan Semua Menu
+              </button>
+            </div>
+          `;
+          const resetBtn = document.getElementById('reset-menu-filter-btn');
+          if (resetBtn) {
+            resetBtn.addEventListener('click', () => {
+              state.selectedCategory = 'Semua';
+              state.searchQuery = '';
+              const searchInput = document.getElementById('menu-search-input');
+              if (searchInput) searchInput.value = '';
+              toggleClearSearchBtn();
+              renderCategoryFilters();
+              renderMenuGrid();
+            });
+          }
+          return;
+        }
+
+        grid.innerHTML = items.map((item) => {
+          const inCart = state.cart.find((c) => c.id === item.id);
+          const qtyInCart = inCart ? inCart.qty : 0;
+
+          return `
+            <article class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200/90 hover:border-terracotta-300 hover:shadow-md transition flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                ${renderDishVisual(item.visualType)}
+
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                  <span class="text-[11px] font-bold text-terracotta-700">${escapeHtml(item.category)}</span>
+                  <span class="text-[11px] font-semibold text-stone-500">Est. ${escapeHtml(item.prepEstimate)}</span>
+                </div>
+
+                <div>
+                  <h3 class="font-serif text-base sm:text-lg font-bold text-stone-900 leading-snug">
+                    ${escapeHtml(item.name)}
+                  </h3>
+                  <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
+                    ${escapeHtml(item.description)}
+                  </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                  ${renderRiceBadge(item.riceStatus)}
+                  ${item.specialBadge ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-terracotta-50 text-terracotta-800 border border-terracotta-200/70 text-[11px] font-bold">${escapeHtml(item.specialBadge)}</span>` : ''}
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-stone-100 flex items-center justify-between gap-2">
+                <div>
+                  <span class="block text-[10px] uppercase tracking-wider text-stone-400 font-bold">Harga Dasar (+Tax 10%)</span>
+                  <span class="text-sm sm:text-base font-extrabold text-stone-900">${formatRupiah(item.price)}</span>
+                </div>
+
+                <button
+                  type="button"
+                  data-add-id="${escapeHtml(item.id)}"
+                  class="add-menu-btn px-4 py-2.5 rounded-2xl bg-terracotta-600 hover:bg-terracotta-700 active:scale-[0.99] text-white text-xs sm:text-sm font-extrabold transition shadow-xs cursor-pointer min-h-[42px] shrink-0"
+                >
+                  + Tambah${qtyInCart > 0 ? ` (${qtyInCart})` : ''}
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.add-menu-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-add-id');
+            if (id) addToCart(id);
+          });
+        });
+      }
+
+      // Tampilkan atau sembunyikan tombol hapus teks pencarian
+      function toggleClearSearchBtn() {
+        const btn = document.getElementById('clear-search-btn');
+        if (!btn) return;
+        if (state.searchQuery.trim().length > 0) {
+          btn.classList.remove('hidden');
+          btn.classList.add('flex');
+        } else {
+          btn.classList.add('hidden');
+          btn.classList.remove('flex');
+        }
+      }
+
+      // Tampilkan pesan status di panel keranjang (pengganti alert)
+      function showFeedback(message, isError) {
+        const box = document.getElementById('cart-feedback-box');
+        if (!box) return;
+        box.className = isError
+          ? 'rounded-2xl px-3.5 py-2.5 text-xs font-bold border bg-red-50 text-red-800 border-red-200 block'
+          : 'rounded-2xl px-3.5 py-2.5 text-xs font-bold border bg-sage-50 text-sage-700 border-sage-600/25 block';
+        box.textContent = message;
+      }
+
+      function hideFeedback() {
+        const box = document.getElementById('cart-feedback-box');
+        if (!box) return;
+        box.className = 'hidden rounded-2xl px-3.5 py-2.5 text-xs font-semibold border';
+        box.textContent = '';
+      }
+
+      // Tambah item ke keranjang
+      function addToCart(menuId) {
+        const menu = MENU_ITEMS.find((m) => m.id === menuId);
+        if (!menu) return;
+
+        const existing = state.cart.find((c) => c.id === menuId);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          state.cart.push({ id: menuId, qty: 1, note: '' });
+        }
+
+        showFeedback(`"${menu.name}" ditambahkan ke keranjang simulasi.`, false);
+        renderCart();
+        renderMenuGrid();
+      }
+
+      // Ubah jumlah item (+/-)
+      function changeCartQty(menuId, delta) {
+        const idx = state.cart.findIndex((c) => c.id === menuId);
+        if (idx === -1) return;
+
+        const nextQty = state.cart[idx].qty + delta;
+        if (nextQty <= 0) {
+          state.cart.splice(idx, 1);
+        } else {
+          state.cart[idx].qty = nextQty;
+        }
+        hideFeedback();
+        renderCart();
+        renderMenuGrid();
+      }
+
+      // Hapus item dari keranjang
+      function removeCartItem(menuId) {
+        state.cart = state.cart.filter((c) => c.id !== menuId);
+        hideFeedback();
+        renderCart();
+        renderMenuGrid();
+      }
+
+      // Perbarui catatan preferensi per item
+      function updateItemNote(menuId, noteText) {
+        const entry = state.cart.find((c) => c.id === menuId);
+        if (!entry) return;
+        entry.note = noteText;
+        renderWaPreview();
+      }
+
+      // Hitung komponen biaya simulasi
+      function calculateTotals() {
+        let subtotal = 0;
+        let totalQty = 0;
+
+        for (const entry of state.cart) {
+          const menu = MENU_ITEMS.find((m) => m.id === entry.id);
+          if (!menu) continue;
+          subtotal += menu.price * entry.qty;
+          totalQty += entry.qty;
+        }
+
+        const taxAmount = state.includeTax ? Math.round(subtotal * TAX_RATE) : 0;
+
+        let ongkirAmount = 0;
+        let ongkirLabelText = 'Simulasi Ongkir Flat';
+        if (state.orderType === 'Delivery Manual') {
+          if (state.deliveryZone === 'makassar-lainnya') {
+            ongkirAmount = ONGKIR_MAKASSAR_LAINNYA;
+            ongkirLabelText = 'Ongkir Makassar Lainnya (est. min. Rp 15rb)';
+          } else {
+            ongkirAmount = ONGKIR_PANAKKUKANG;
+            ongkirLabelText = 'Ongkir Panakkukang / Pettarani';
+          }
+        } else {
+          ongkirLabelText = `Ongkir (${state.orderType})`;
+        }
+
+        const grandTotal = subtotal + taxAmount + ongkirAmount;
+
+        return {
+          totalQty,
+          subtotal,
+          taxAmount,
+          ongkirAmount,
+          ongkirLabelText,
+          grandTotal
+        };
+      }
+
+      // Render keranjang & ringkasan biaya
+      function renderCart() {
+        const container = document.getElementById('cart-items-container');
+        const navBadge = document.getElementById('nav-cart-badge');
+        const deliveryBox = document.getElementById('delivery-zone-box');
+
+        const totals = calculateTotals();
+        if (navBadge) {
+          navBadge.textContent = String(totals.totalQty);
+        }
+
+        if (deliveryBox) {
+          if (state.orderType === 'Delivery Manual') {
+            deliveryBox.classList.remove('hidden');
+          } else {
+            deliveryBox.classList.add('hidden');
+          }
+        }
+
+        if (container) {
+          if (state.cart.length === 0) {
+            container.innerHTML = `
+              <div class="rounded-2xl bg-stone-50 border border-dashed border-stone-300 p-6 text-center space-y-1">
+                <p class="text-xs sm:text-sm font-bold text-stone-700">Keranjang simulasi masih kosong</p>
+                <p class="text-[11px] text-stone-500">Klik tombol "+ Tambah" pada kartu menu untuk memulai.</p>
+              </div>
+            `;
+          } else {
+            container.innerHTML = state.cart.map((entry) => {
+              const menu = MENU_ITEMS.find((m) => m.id === entry.id);
+              if (!menu) return '';
+              const lineTotal = menu.price * entry.qty;
+
+              return `
+                <div class="p-3 rounded-2xl bg-stone-50 border border-stone-200/90 space-y-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="min-w-0 flex-1">
+                      <h4 class="text-xs sm:text-sm font-bold text-stone-900 leading-snug">
+                        ${escapeHtml(menu.name)}
+                      </h4>
+                      <p class="text-[11px] text-stone-500 mt-0.5">
+                        ${formatRupiah(menu.price)} × ${entry.qty} = <strong class="text-stone-800">${formatRupiah(lineTotal)}</strong>
+                      </p>
+                    </div>
+
+                    <div class="flex items-center gap-1 shrink-0">
+                      <button
+                        type="button"
+                        data-dec-id="${escapeHtml(menu.id)}"
+                        aria-label="Kurangi ${escapeHtml(menu.name)}"
+                        class="cart-dec-btn w-7 h-7 rounded-lg bg-white border border-stone-300 hover:bg-stone-100 font-bold text-stone-800 text-xs flex items-center justify-center cursor-pointer"
+                      >−</button>
+                      <span class="w-6 text-center text-xs font-extrabold text-stone-900">${entry.qty}</span>
+                      <button
+                        type="button"
+                        data-inc-id="${escapeHtml(menu.id)}"
+                        aria-label="Tambah ${escapeHtml(menu.name)}"
+                        class="cart-inc-btn w-7 h-7 rounded-lg bg-white border border-stone-300 hover:bg-stone-100 font-bold text-stone-800 text-xs flex items-center justify-center cursor-pointer"
+                      >+</button>
+                      <button
+                        type="button"
+                        data-del-id="${escapeHtml(menu.id)}"
+                        aria-label="Hapus ${escapeHtml(menu.name)}"
+                        title="Hapus item"
+                        class="cart-del-btn ml-0.5 w-7 h-7 rounded-lg text-red-600 hover:bg-red-50 font-bold text-xs flex items-center justify-center cursor-pointer"
+                      >✕</button>
+                    </div>
+                  </div>
+
+                  <input
+                    type="text"
+                    data-item-note-id="${escapeHtml(menu.id)}"
+                    value="${escapeHtml(entry.note || '')}"
+                    placeholder="Preferensi item: pedas / original / sambal terpisah / request kuah..."
+                    aria-label="Catatan preferensi untuk ${escapeHtml(menu.name)}"
+                    class="cart-item-note w-full px-2.5 py-1.5 rounded-xl bg-white border border-stone-200 focus:border-terracotta-400 focus:ring-1 focus:ring-terracotta-200 outline-none text-[11px] text-stone-700"
+                  />
+                </div>
+              `;
+            }).join('');
+
+            container.querySelectorAll('.cart-dec-btn').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                const id = btn.getAttribute('data-dec-id');
+                if (id) changeCartQty(id, -1);
+              });
+            });
+            container.querySelectorAll('.cart-inc-btn').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                const id = btn.getAttribute('data-inc-id');
+                if (id) changeCartQty(id, 1);
+              });
+            });
+            container.querySelectorAll('.cart-del-btn').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                const id = btn.getAttribute('data-del-id');
+                if (id) removeCartItem(id);
+              });
+            });
+            container.querySelectorAll('.cart-item-note').forEach((input) => {
+              input.addEventListener('input', (e) => {
+                const id = input.getAttribute('data-item-note-id');
+                if (id) updateItemNote(id, e.target.value || '');
+              });
+            });
+          }
+        }
+
+        // Perbarui angka rincian biaya
+        const subEl = document.getElementById('summary-subtotal');
+        const taxLabelEl = document.getElementById('summary-tax-label');
+        const taxEl = document.getElementById('summary-tax');
+        const ongkirLabelEl = document.getElementById('summary-ongkir-label');
+        const ongkirEl = document.getElementById('summary-ongkir');
+        const totalEl = document.getElementById('summary-total');
+
+        if (subEl) subEl.textContent = formatRupiah(totals.subtotal);
+        if (taxLabelEl) {
+          taxLabelEl.textContent = state.includeTax ? 'Estimasi Tax 10% (Aktif)' : 'Estimasi Tax 10% (Nonaktif)';
+        }
+        if (taxEl) taxEl.textContent = formatRupiah(totals.taxAmount);
+        if (ongkirLabelEl) ongkirLabelEl.textContent = totals.ongkirLabelText;
+        if (ongkirEl) ongkirEl.textContent = formatRupiah(totals.ongkirAmount);
+        if (totalEl) totalEl.textContent = formatRupiah(totals.grandTotal);
+
+        renderWaPreview();
+      }
+
+      // Susun teks ringkasan WhatsApp dengan awalan [SIMULASI ORDER DEMO]
+      function buildWaOrderMessage() {
+        const totals = calculateTotals();
+        const itemLines = state.cart.map((entry) => {
+          const menu = MENU_ITEMS.find((m) => m.id === entry.id);
+          if (!menu) return '';
+          const lineTotal = menu.price * entry.qty;
+          const noteTrim = (entry.note || '').trim();
+          const notePart = noteTrim ? ` [${noteTrim}]` : '';
+          return `- ${menu.name} (${entry.qty}x @ ${formatRupiah(menu.price)}) = ${formatRupiah(lineTotal)}${notePart}`;
+        }).filter(Boolean);
+
+        let areaInfo = '-';
+        if (state.orderType === 'Delivery Manual') {
+          areaInfo = state.deliveryZone === 'makassar-lainnya'
+            ? 'Area Makassar Lainnya (+Rp 15.000–Rp 20.000, dikonfirmasi admin)'
+            : 'Area Panakkukang / Pettarani (+Rp 10.000)';
+        }
+
+        const generalNote = (state.orderNotes || '').trim() || '-';
+
+        return [
+          '[SIMULASI ORDER DEMO] Kampoeng Kuliner Makassar — Cabang Pettarani',
+          'Alamat: Jl. A. P. Pettarani II No.1b, Tamamaung, Panakkukang, Makassar',
+          `Tipe Order: ${state.orderType}`,
+          `Zona Ongkir: ${areaInfo}`,
+          '',
+          'Rincian Item:',
+          ...(itemLines.length > 0 ? itemLines : ['- (Belum ada item dipilih)']),
+          '',
+          `Subtotal: ${formatRupiah(totals.subtotal)}`,
+          `Estimasi Tax 10% (${state.includeTax ? 'Aktif' : 'Nonaktif'}): ${formatRupiah(totals.taxAmount)}`,
+          `Simulasi Ongkir: ${formatRupiah(totals.ongkirAmount)}`,
+          `Total Estimasi: ${formatRupiah(totals.grandTotal)}`,
+          `Catatan Tambahan: ${generalNote}`,
+          '',
+          'Catatan: Simulasi portofolio REZAWEB.ID. Harga belum termasuk tax 10% (kecuali dihitung di atas) & belum ada klaim stok real-time/POS.'
+        ].join('\n');
+      }
+
+      // Perbarui pratinjau pesan WA
+      function renderWaPreview() {
+        const pre = document.getElementById('wa-message-preview');
+        if (!pre) return;
+        pre.textContent = buildWaOrderMessage();
+      }
+
+      // Buka tautan WhatsApp dengan pesan terenkripsi URI
+      function openWhatsAppWithText(text) {
+        const encoded = encodeURIComponent(text);
+        const url = `https://wa.me/${DEMO_WA_NUMBER}?text=${encoded}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+
+      // Salin teks ke clipboard dengan fallback aman di iframe
+      function copyTextSafe(text, onSuccess) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).then(onSuccess).catch(() => {
+            legacyCopy(text, onSuccess);
+          });
+        } else {
+          legacyCopy(text, onSuccess);
+        }
+      }
+
+      function legacyCopy(text, onSuccess) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          if (typeof onSuccess === 'function') onSuccess();
+        } catch (err) {
+          showFeedback('Gagal menyalin otomatis. Silakan blok dan salin teks pratinjau secara manual.', true);
+        } finally {
+          document.body.removeChild(ta);
+        }
+      }
+
+      // Render FAQ accordion smooth
+      function renderFaqAccordion() {
+        const listEl = document.getElementById('faq-accordion-list');
+        if (!listEl) return;
+
+        listEl.innerHTML = FAQ_ITEMS.map((item, index) => {
+          const isFirst = index === 0;
+          return `
+            <div class="accordion-item rounded-2xl bg-white border border-stone-200/90 overflow-hidden" data-open="${isFirst ? 'true' : 'false'}">
+              <button
+                type="button"
+                aria-expanded="${isFirst ? 'true' : 'false'}"
+                class="accordion-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-stone-50/70 transition cursor-pointer min-h-[52px]"
+              >
+                <span class="font-bold text-xs sm:text-sm md:text-base text-stone-900">${escapeHtml(item.q)}</span>
+                <svg class="accordion-chevron w-5 h-5 text-terracotta-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <div class="accordion-panel">
+                <div class="accordion-inner">
+                  <div class="px-5 pb-4 pt-1 text-xs sm:text-sm text-stone-600 leading-relaxed border-t border-stone-100">
+                    ${escapeHtml(item.a)}
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('.accordion-trigger').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const itemEl = btn.closest('.accordion-item');
+            if (!itemEl) return;
+            const currentlyOpen = itemEl.getAttribute('data-open') === 'true';
+            const nextOpen = !currentlyOpen;
+            itemEl.setAttribute('data-open', nextOpen ? 'true' : 'false');
+            btn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+          });
+        });
+      }
+
+      // Perbarui badge progres checklist sebelum kirim WA
+      function updateChecklistProgress() {
+        const items = Array.from(document.querySelectorAll('.wa-checklist-item'));
+        const badge = document.getElementById('checklist-progress-badge');
+        if (!badge || items.length === 0) return;
+
+        const checkedCount = items.filter((el) => el.checked).length;
+        badge.textContent = `${checkedCount} / ${items.length} Siap`;
+        if (checkedCount === items.length) {
+          badge.className = 'px-2.5 py-0.5 rounded-full bg-sage-100 text-sage-700 border border-sage-600/25 text-[11px] font-extrabold';
+        } else {
+          badge.className = 'px-2.5 py-0.5 rounded-full bg-white border border-stone-200 text-[11px] font-bold text-stone-700';
+        }
+      }
+
+      // Pasang seluruh event listener utama dengan aman
+      function bindEvents() {
+        const searchInput = document.getElementById('menu-search-input');
+        if (searchInput) {
+          searchInput.addEventListener('input', (e) => {
+            state.searchQuery = e.target.value || '';
+            toggleClearSearchBtn();
+            renderMenuGrid();
+          });
+        }
+
+        const clearSearchBtn = document.getElementById('clear-search-btn');
+        if (clearSearchBtn) {
+          clearSearchBtn.addEventListener('click', () => {
+            state.searchQuery = '';
+            if (searchInput) searchInput.value = '';
+            toggleClearSearchBtn();
+            renderMenuGrid();
+          });
+        }
+
+        const clearCartBtn = document.getElementById('clear-cart-btn');
+        if (clearCartBtn) {
+          clearCartBtn.addEventListener('click', () => {
+            state.cart = [];
+            showFeedback('Keranjang simulasi telah dikosongkan.', false);
+            renderCart();
+            renderMenuGrid();
+          });
+        }
+
+        document.querySelectorAll('input[name="orderType"]').forEach((radio) => {
+          radio.addEventListener('change', (e) => {
+            if (e.target.checked) {
+              state.orderType = e.target.value;
+              hideFeedback();
+              renderCart();
+            }
+          });
+        });
+
+        const deliverySelect = document.getElementById('delivery-zone-select');
+        if (deliverySelect) {
+          deliverySelect.addEventListener('change', (e) => {
+            state.deliveryZone = e.target.value;
+            renderCart();
+          });
+        }
+
+        const taxToggle = document.getElementById('tax-toggle');
+        if (taxToggle) {
+          taxToggle.addEventListener('change', (e) => {
+            state.includeTax = Boolean(e.target.checked);
+            renderCart();
+          });
+        }
+
+        const orderNotesInput = document.getElementById('order-notes-input');
+        if (orderNotesInput) {
+          orderNotesInput.addEventListener('input', (e) => {
+            state.orderNotes = e.target.value || '';
+            renderWaPreview();
+          });
+        }
+
+        const sendWaBtn = document.getElementById('send-wa-order-btn');
+        if (sendWaBtn) {
+          sendWaBtn.addEventListener('click', () => {
+            if (state.cart.length === 0) {
+              showFeedback('Tambahkan minimal 1 menu ke keranjang sebelum mengirim simulasi ke WA.', true);
+              return;
+            }
+            const msg = buildWaOrderMessage();
+            showFeedback('Membuka WhatsApp dengan ringkasan [SIMULASI ORDER DEMO]...', false);
+            openWhatsAppWithText(msg);
+          });
+        }
+
+        const copyWaBtn = document.getElementById('copy-wa-summary-btn');
+        if (copyWaBtn) {
+          copyWaBtn.addEventListener('click', () => {
+            const msg = buildWaOrderMessage();
+            copyTextSafe(msg, () => {
+              showFeedback('Teks ringkasan simulasi berhasil disalin ke clipboard.', false);
+            });
+          });
+        }
+
+        document.querySelectorAll('.wa-checklist-item').forEach((chk) => {
+          chk.addEventListener('change', updateChecklistProgress);
+        });
+
+        // Tombol penawaran REZAWEB.ID
+        const generalCtaBtn = document.getElementById('cta-penawaran-umum-btn');
+        if (generalCtaBtn) {
+          generalCtaBtn.addEventListener('click', () => {
+            const msg = [
+              '[PENAWARAN WEB UMKM — REZAWEB.ID]',
+              'Halo REZAWEB.ID, saya tertarik membuat website katalog/bisnis serupa studi kasus Kampoeng Kuliner Makassar — Cabang Pettarani.',
+              'Mohon info paket dan estimasi pengerjaannya.'
+            ].join('\n');
+            openWhatsAppWithText(msg);
+          });
+        }
+
+        document.querySelectorAll('.paket-wa-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const paketName = btn.getAttribute('data-paket-name') || 'Website UMKM';
+            const msg = [
+              '[PENAWARAN WEB UMKM — REZAWEB.ID]',
+              `Halo REZAWEB.ID, saya ingin konsultasi & minta penawaran untuk paket: ${paketName} (referensi demo Kampoeng Kuliner Makassar — Cabang Pettarani).`
+            ].join('\n');
+            openWhatsAppWithText(msg);
+          });
+        });
+
+        const yearEl = document.getElementById('footer-year');
+        if (yearEl) {
+          const nowYear = new Date().getFullYear();
+          if (nowYear > 2026) {
+            yearEl.textContent = `2026–${nowYear}`;
+          }
+        }
+      }
+
+      // Inisialisasi saat DOM siap
+      document.addEventListener('DOMContentLoaded', () => {
+        updateWitaStatus();
+        setInterval(updateWitaStatus, 60000);
+        renderCategoryFilters();
+        renderMenuGrid();
+        renderCart();
+        renderFaqAccordion();
+        updateChecklistProgress();
+        bindEvents();
+      });
+    })();
+  </script>
+</body>
+</html>
